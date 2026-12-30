@@ -5,7 +5,7 @@ import os
 HERE = os.path.dirname(os.path.abspath(__file__))
 F = "../launch-carousel/fonts"
 A = "../launch-carousel/assets"
-N = 4
+N = 5
 
 CSS = f"""
 @font-face{{font-family:'Instrument Sans';src:url({F}/instrument-sans.woff2) format('woff2');font-weight:400 700}}
@@ -59,46 +59,63 @@ def slide(n, inner, dark=False, swipe=True):
 
 
 S = []
+IA = '<span class="ar">إن شاء الله</span>'
 
-# 1 · Hook
+# 1 · Curiosity
 S.append(slide(1, """
-<div class="label">2027 Hifdh goals</div>
-<h1 style="font-size:94px">Before you set your Hifdh goal for <span class="pf ul" style="font-size:1.14em">2027.</span></h1>
-<p class="sub" style="font-size:42px;margin-top:40px">We always plan how much we want to memorize, but we forget to plan how we'll actually <b style="color:var(--yellow)">keep it.</b></p>
-<div class="vis"><div class="big" style="font-size:300px;color:var(--yellow);text-shadow:0 0 60px rgb(247 221 114/.25)">2027</div></div>
+<h1 style="font-size:84px">Want to memorize more Qur'an in 2027?</h1>
+<h2 style="font-size:84px;margin-top:30px"><span class="pf" style="font-size:1.1em">Don't start by setting a Juz goal.</span></h2>
+<div class="vis"><div class="big" style="font-size:260px;color:var(--yellow);opacity:.9;text-shadow:0 0 60px rgb(247 221 114/.25)">2027</div></div>
+<p class="sub" style="font-size:36px;margin-top:0">Here's what to do instead.</p>
 """, dark=True))
 
-# 2 · All the value on one slide
+# 2 · Educational payoff
 pts = [
-  ("Go by a normal day", "not your best day. How much time do you actually have?"),
-  ("Make it a daily amount", "even 1 page a day, 6 days a week, is about 15 Juz in a year."),
-  ("Leave time for revision", "because the more you memorize, the more you have to revise."),
-  ("Plan 6 days, not 7", "and if you miss a day, just carry on from where you stopped."),
+  "Choose an amount you can maintain, even on busy days.",
+  "Make time for revision, not just new memorization.",
+  "If you miss a day, adjust your plan instead of giving up.",
+  "Calculate what your daily efforts could add up to over a year.",
 ]
-rows = "".join(f'<div style="display:flex;gap:26px;padding:30px 0;border-top:1px solid var(--sand)"><div class="big" style="font-size:60px;color:var(--caramel);width:46px;flex:none">{i}</div><div style="font-size:38px;line-height:1.3"><b style="font-weight:650">{t}</b>, <span style="color:var(--muted)">{d}</span></div></div>' for i,(t,d) in enumerate(pts,1))
+rows = "".join(f'<div style="display:flex;gap:26px;padding:30px 0;border-top:1px solid var(--sand);align-items:baseline"><div class="big" style="font-size:60px;color:var(--caramel);width:46px;flex:none">{i}</div><div style="font-size:40px;line-height:1.3;font-weight:500">{t}</div></div>' for i,t in enumerate(pts,1))
 S.append(slide(2, f"""
-<h2 style="font-size:70px">Do this before you write it <span class="pf ul" style="font-size:1.12em">down.</span></h2>
+<h2 style="font-size:74px">Build your routine before setting your <span class="pf ul" style="font-size:1.12em">goal.</span></h2>
 <div class="vis"><div>{rows}</div></div>
-<p class="note" style="font-size:28px">If you have a teacher, follow their amounts first.</p>
+<p class="note" style="font-size:28px">Always prioritize your teacher's guidance.</p>
 """))
 
-# 3 · The dashboard
+# 3 · The WOW payoff
 S.append(slide(3, f"""
-<h2 style="font-size:70px">That's why I made <span class="pf ul" style="font-size:1.12em">Your Hifdh System.</span></h2>
-<p class="sub" style="font-size:36px">It works out your memorization and revision for you every day, and shows how close you are to becoming a Hafidh, <span class="ar" style="color:var(--ink)">إن شاء الله</span>.</p>
+<div style="display:flex;gap:22px">
+  <div class="card" style="flex:1;padding:34px 36px;background:rgb(251 248 243/.08);border-color:rgb(251 248 243/.18);box-shadow:none"><div class="big" style="font-size:96px;color:var(--ivory)">1</div><div style="font-size:34px;color:#E9DFD3;margin-top:8px">page a day</div></div>
+  <div class="card" style="flex:1;padding:34px 36px;background:rgb(251 248 243/.08);border-color:rgb(251 248 243/.18);box-shadow:none"><div class="big" style="font-size:96px;color:var(--ivory)">6</div><div style="font-size:34px;color:#E9DFD3;margin-top:8px">days a week</div></div>
+</div>
+<div class="vis"><div>
+  <div style="font-size:40px;color:#E9DFD3;font-weight:500">Approximately</div>
+  <div class="big" style="font-size:330px;color:var(--yellow);text-shadow:0 0 70px rgb(247 221 114/.3);line-height:.95">15 <span style="font-size:.42em">Juz</span></div>
+  <div style="font-size:42px;font-weight:600;margin-top:16px">in one year, {IA}</div>
+</div></div>
+<p class="sub" style="font-size:36px;margin-top:0;color:var(--ivory)">Small daily efforts can lead to incredible progress.</p>
+<p class="note" style="font-size:24px;margin-top:14px">Assuming you maintain that pace throughout the year alongside revision.</p>
+""", dark=True))
+
+# 4 · Product reveal
+S.append(slide(4, f"""
+<h2 style="font-size:70px">Now imagine having all of this <span class="pf ul" style="font-size:1.12em">planned for you.</span></h2>
+<p class="sub" style="font-size:34px">That's why we're building an intelligent Hifdh system that personalizes your memorization, revision and daily routine around your life. Making consistency easier, <span class="ar" style="color:var(--ink)">إن شاء الله</span>.</p>
 <div class="vis"><div style="background:#141110;border-radius:26px 26px 10px 10px;padding:14px 14px 20px;box-shadow:0 50px 90px -40px rgb(42 29 21/.55)"><img src="{A}/v2-dashboard.jpg" style="display:block;width:100%;border-radius:8px"></div><div style="height:24px;margin:0 -5%;background:linear-gradient(#d9d3cc,#a9a29b 60%,#8d8680);border-radius:3px 3px 20px 20px"></div></div>
+<p style="font-size:30px;font-weight:650;letter-spacing:-.015em">Your 2027 Hifdh journey starts here. <span style="background:var(--yellow);border-radius:999px;padding:6px 18px;margin-left:8px">Comment HAFIDH</span></p>
 """))
 
-# 4 · CTA
-S.append(slide(4, """
-<div class="label">Your Hifdh System</div>
-<h2 style="font-size:88px">It's coming end of January, <span class="ar" style="color:var(--yellow);font-size:.9em">إن شاء الله</span>.</h2>
+# 5 · Excitement and CTA
+S.append(slide(5, f"""
+<h2 style="font-size:92px">Make 2027 your year of <span class="pf" style="font-size:1.1em">consistent Hifdh.</span></h2>
+<p class="sub" style="font-size:38px">So many of you are already waiting for our system, Alhamdulillah.</p>
+<p class="sub" style="font-size:38px;margin-top:14px;color:var(--ivory);font-weight:600">Launching at the end of January, <span class="ar" style="color:var(--yellow)">إن شاء الله</span>.</p>
 <div class="vis"><div>
   <div style="display:inline-flex;align-items:center;height:104px;padding:0 60px;border-radius:999px;background:var(--yellow);color:var(--espresso);font-size:42px;font-weight:650">Comment&nbsp;<span style="font-weight:700;letter-spacing:.04em">HAFIDH</span></div>
-  <p class="sub" style="font-size:36px;margin-top:28px">and I'll add you to the waitlist so you hear first when membership opens.</p>
-  <p class="note" style="margin-top:22px;font-size:28px">Free waitlist. Paid membership at launch.</p>
+  <p class="sub" style="font-size:34px;margin-top:26px">to join the waitlist and be notified when membership opens.</p>
 </div></div>
-<p class="note" style="font-size:28px">Save this for when you write your goal.</p>
+<p class="note" style="font-size:28px">Free waitlist. Paid membership at launch.</p>
 """, dark=True, swipe=False))
 
 html = (f'<!doctype html><html><head><meta charset="utf-8"><title>2027 Hifdh goals carousel</title><style>{CSS}</style></head><body>'
