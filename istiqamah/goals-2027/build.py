@@ -5,7 +5,7 @@ import os
 HERE = os.path.dirname(os.path.abspath(__file__))
 F = "../launch-carousel/fonts"
 A = "../launch-carousel/assets"
-N = 9
+N = 4
 
 CSS = f"""
 @font-face{{font-family:'Instrument Sans';src:url({F}/instrument-sans.woff2) format('woff2');font-weight:400 700}}
@@ -63,93 +63,42 @@ S = []
 # 1 · Hook
 S.append(slide(1, """
 <div class="label">2027 Hifdh goals</div>
-<h1 style="font-size:96px">Before you set your Hifdh goals for 2027, <span class="pf ul" style="font-size:1.14em">read this.</span></h1>
-<div class="vis"><div class="big" style="font-size:330px;color:var(--yellow);text-shadow:0 0 60px rgb(247 221 114/.25);margin-top:10px">2027</div></div>
+<h1 style="font-size:94px">Before you set your Hifdh goal for <span class="pf ul" style="font-size:1.14em">2027.</span></h1>
+<p class="sub" style="font-size:42px;margin-top:40px">We always plan how much we want to memorize, but we forget to plan how we'll actually <b style="color:var(--yellow)">keep it.</b></p>
+<div class="vis"><div class="big" style="font-size:300px;color:var(--yellow);text-shadow:0 0 60px rgb(247 221 114/.25)">2027</div></div>
 """, dark=True))
 
-# 2 · Half a goal
-S.append(slide(2, """
-<h2>"Memorize 10 Juz in 2027."</h2>
-<p class="sub">It sounds like a great goal. <b>But it's only half of one.</b></p>
-<div class="vis"><div class="card" style="padding:44px 50px;display:flex;align-items:center;gap:36px">
-  <div class="big" style="font-size:150px;color:var(--espresso)">½</div>
-  <div style="font-size:44px;line-height:1.3;font-weight:500">It tells you what to <b>add</b>.<br>It says nothing about how you'll <mark><b>keep</b></mark> it.</div>
-</div></div>
+# 2 · All the value on one slide
+pts = [
+  ("Go by a normal day", "not your best day. How much time do you actually have?"),
+  ("Make it a daily amount", "even 1 page a day, 6 days a week, is about 15 Juz in a year."),
+  ("Leave time for revision", "because the more you memorize, the more you have to revise."),
+  ("Plan 6 days, not 7", "and if you miss a day, just carry on from where you stopped."),
+]
+rows = "".join(f'<div style="display:flex;gap:26px;padding:30px 0;border-top:1px solid var(--sand)"><div class="big" style="font-size:60px;color:var(--caramel);width:46px;flex:none">{i}</div><div style="font-size:38px;line-height:1.3"><b style="font-weight:650">{t}</b>, <span style="color:var(--muted)">{d}</span></div></div>' for i,(t,d) in enumerate(pts,1))
+S.append(slide(2, f"""
+<h2 style="font-size:70px">Do this before you write it <span class="pf ul" style="font-size:1.12em">down.</span></h2>
+<div class="vis"><div>{rows}</div></div>
+<p class="note" style="font-size:28px">If you have a teacher, follow their amounts first.</p>
 """))
 
-# 3 · Two parts
-S.append(slide(3, """
-<h2>A full Hifdh goal has <span class="pf ul" style="font-size:1.12em">2 parts.</span></h2>
-<div class="vis" style="gap:26px">
-  <div class="card" style="padding:40px 46px"><div class="label" style="margin:0 0 10px">Part 1</div><div style="font-size:54px;font-weight:650;letter-spacing:-.025em">What you'll memorize</div><div class="sub" style="margin-top:10px;font-size:34px">Your new pages.</div></div>
-  <div class="dcard" style="padding:40px 46px"><div class="label" style="margin:0 0 10px;color:var(--yellow)">Part 2</div><div style="font-size:54px;font-weight:650;letter-spacing:-.025em;line-height:1.1">How you'll keep what you have</div><div style="margin-top:10px;font-size:34px;color:#E9DFD3">Your revision.</div></div>
-</div>
+# 3 · The dashboard
+S.append(slide(3, f"""
+<h2 style="font-size:70px">That's why I made <span class="pf ul" style="font-size:1.12em">Your Hifdh System.</span></h2>
+<p class="sub" style="font-size:36px">It works out your memorization and revision for you every day, and shows how close you are to becoming a Hafidh, <span class="ar" style="color:var(--ink)">إن شاء الله</span>.</p>
+<div class="vis"><div style="background:#141110;border-radius:26px 26px 10px 10px;padding:14px 14px 20px;box-shadow:0 50px 90px -40px rgb(42 29 21/.55)"><img src="{A}/v2-dashboard.jpg" style="display:block;width:100%;border-radius:8px"></div><div style="height:24px;margin:0 -5%;background:linear-gradient(#d9d3cc,#a9a29b 60%,#8d8680);border-radius:3px 3px 20px 20px"></div></div>
 """))
 
-# 4 · Step 1: time first
-chips = "".join(f'<div class="card" style="padding:34px 0;text-align:center"><div class="big" style="font-size:80px">{m}</div><div style="font-size:26px;color:var(--muted);margin-top:6px">minutes</div></div>' for m in (15, 30, 45, 60, 90, 120))
-S.append(slide(4, f"""
-<div class="label">Step 1</div>
-<h2>Start with your <span class="pf ul" style="font-size:1.12em">time,</span> not the number.</h2>
-<p class="sub">How many minutes can you give on a <b>normal</b> day? Not your best day. Build the goal from that.</p>
-<div class="vis"><div style="display:grid;grid-template-columns:repeat(3,1fr);gap:20px">{chips}</div></div>
-"""))
-
-# 5 · Step 2: daily amount
-S.append(slide(5, """
-<div class="label">Step 2</div>
-<h2>Turn it into a <span class="pf ul" style="font-size:1.12em">daily amount.</span></h2>
-<p class="sub">A small amount you keep up adds up fast.</p>
-<div class="vis" style="gap:20px">
-  <div class="card" style="padding:32px 44px;display:flex;align-items:center;justify-content:space-between"><div style="font-size:42px;font-weight:650">½ page a day</div><div style="text-align:right"><div class="big" style="font-size:88px">156</div><div style="font-size:28px;color:var(--muted)">pages a year · about 7 Juz</div></div></div>
-  <div class="dcard" style="padding:32px 44px;display:flex;align-items:center;justify-content:space-between"><div style="font-size:42px;font-weight:650">1 page a day</div><div style="text-align:right"><div class="big" style="font-size:88px;color:var(--yellow)">312</div><div style="font-size:28px;color:#E9DFD3">pages a year · about 15 Juz</div></div></div>
-  <div class="note" style="margin-top:4px">6 days a week, 52 weeks. A Juz is about 20 pages in a 604-page Mushaf.</div>
-</div>
-"""))
-
-# 6 · Step 3: revision grows
-bars = "".join(f'<div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:12px"><div style="width:100%;height:{h}px;border-radius:14px;background:{c}"></div><div style="font-size:24px;color:var(--muted)">{l}</div></div>'
-               for h, c, l in ((70, "var(--sand)", "Jan"), (130, "var(--caramel)", "Apr"), (200, "var(--walnut)", "Aug"), (280, "var(--espresso)", "Dec")))
-S.append(slide(6, f"""
-<div class="label">Step 3</div>
-<h2>Plan for your revision <span class="pf ul" style="font-size:1.12em">growing.</span></h2>
-<p class="sub">Every page you add is a page you'll revise. <b>The more you memorize, the more time revision takes.</b> Leave room for it.</p>
-<div class="vis"><div class="card" style="padding:40px 46px"><div style="font-size:28px;font-weight:600;margin-bottom:26px">Your revision through the year</div><div style="display:flex;align-items:flex-end;gap:24px;height:400px">{bars}</div></div></div>
-"""))
-
-# 7 · Step 4: real life
-S.append(slide(7, """
-<div class="label">Step 4</div>
-<h2>Leave room for <span class="pf ul" style="font-size:1.12em">real life.</span></h2>
-<div class="vis" style="gap:22px">
-  <div class="card" style="padding:40px 46px;font-size:42px;line-height:1.3"><b>Plan 6 days a week, not 7.</b><br><span style="color:var(--muted)">Keep one day for rest or catching up.</span></div>
-  <div class="card" style="padding:40px 46px;font-size:42px;line-height:1.3"><b>Missed a day?</b> Continue where you stopped.<br><span style="color:var(--muted)">Don't double up the next day.</span></div>
-  <div class="note" style="font-size:28px;margin-top:6px">If you study with a teacher, follow their amounts first.</div>
-</div>
-"""))
-
-# 8 · Bridge (the 20%)
-S.append(slide(8, f"""
-<h2 style="font-size:72px">This is exactly what <span class="pf ul" style="font-size:1.12em">Your Hifdh System</span> works out for you.</h2>
-<p class="sub" style="font-size:34px">Your time, your Hifdh, your revision cycle. Then an estimate of when you could finish, <b>إن شاء الله.</b></p>
-<div class="vis" style="position:relative">
-  <div class="float" style="width:640px;transform:rotate(-2deg)"><img src="{A}/v2-onb-cycle.jpg"></div>
-  <div class="float" style="width:660px;align-self:flex-end;margin-top:-30px;transform:rotate(2deg)"><img src="{A}/v2-onb-reveal.jpg"></div>
-</div>
-<div class="note">Illustrative example. Estimates, never promises.</div>
-""").replace("<b>إن شاء الله.</b>", '<span class="ar" style="color:var(--ink)">إن شاء الله</span>.'))
-
-# 9 · CTA
-S.append(slide(9, """
+# 4 · CTA
+S.append(slide(4, """
 <div class="label">Your Hifdh System</div>
-<h2 style="font-size:92px">Set your 2027 goals with a plan that <span class="pf" style="font-size:1.12em">keeps up.</span></h2>
-<p class="sub">Coming end of January, <span class="ar" style="color:var(--yellow)">إن شاء الله</span>.</p>
+<h2 style="font-size:88px">It's coming end of January, <span class="ar" style="color:var(--yellow);font-size:.9em">إن شاء الله</span>.</h2>
 <div class="vis"><div>
   <div style="display:inline-flex;align-items:center;height:104px;padding:0 60px;border-radius:999px;background:var(--yellow);color:var(--espresso);font-size:42px;font-weight:650">Comment&nbsp;<span style="font-weight:700;letter-spacing:.04em">HAFIDH</span></div>
-  <p class="sub" style="font-size:34px;margin-top:26px">to join the waitlist and hear first when membership opens.</p>
+  <p class="sub" style="font-size:36px;margin-top:28px">and I'll add you to the waitlist so you hear first when membership opens.</p>
   <p class="note" style="margin-top:22px;font-size:28px">Free waitlist. Paid membership at launch.</p>
 </div></div>
-<p class="note" style="font-size:28px">Save this before you set your goals.</p>
+<p class="note" style="font-size:28px">Save this for when you write your goal.</p>
 """, dark=True, swipe=False))
 
 html = (f'<!doctype html><html><head><meta charset="utf-8"><title>2027 Hifdh goals carousel</title><style>{CSS}</style></head><body>'
