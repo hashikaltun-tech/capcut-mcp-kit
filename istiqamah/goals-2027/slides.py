@@ -4,10 +4,7 @@ ARR = '<svg viewBox="0 0 44 16" style="width:56px;height:20px"><path d="M2 8h38M
 
 # 1 · Hook (dark)
 S.append(slide(1, f"""
-<div class="label">2027 Hifdh goals</div>
-<p style="font-size:52px;font-weight:600;letter-spacing:-.025em;line-height:1.15;color:#E9DFD3">Before you set your Hifdh goal for 2027…</p>
-<div class="vis"><h1 style="font-size:100px;line-height:1.05">There's something more important than <span class="pf" style="font-size:1.08em">how many Juz</span> you want to memorize.</h1></div>
-<div style="display:flex;align-items:center;gap:20px;font-size:38px;font-weight:600;color:var(--yellow)">Here's what to focus on instead {ARR}</div>
+<div class="vis"><h1 style="font-size:122px;line-height:1.02;letter-spacing:-.04em">Before you set your 2027 Hifdh goal,<br><span class="pf" style="font-size:1.12em;display:inline-block;margin-top:18px">read this.</span></h1></div>
 """, dark=True))
 
 # 2 · Practical value (ivory)
@@ -50,11 +47,11 @@ S.append(slide(3, f"""
 <p class="note" style="font-size:23px;line-height:1.35">Approximate Juz equivalents, 604-page Madani Mushaf, memorizing 6 days a week for 52 weeks while maintaining revision.</p>
 """, dark=True))
 
-# 4 · Intelligent system reveal (ivory) — real dashboard: Your Road to Hafidh + Today's Hifdh
+# 4 · System reveal (ivory) — real dashboard: Your Road to Hafidh + Today's Hifdh
 S.append(slide(4, f"""
-<h2 style="font-size:72px">What if an app could calculate all of this <span class="pf ul" style="font-size:1.12em">for you?</span></h2>
-<p class="sub" style="font-size:33px;margin-top:24px">Based on what you've memorized, your time and your goals, our intelligent Hifdh system builds your personalized routine. <b>So you can focus on staying consistent.</b></p>
-<div class="vis"><div style="width:860px;align-self:center"><div style="background:#141110;border-radius:26px 26px 10px 10px;padding:14px 14px 20px;box-shadow:0 50px 90px -40px rgb(42 29 21/.55)"><img src="{A}/v4-road-today.jpg" style="display:block;width:100%;border-radius:8px"></div><div style="height:22px;margin:0 -5%;background:linear-gradient(#d9d3cc,#a9a29b 60%,#8d8680);border-radius:3px 3px 20px 20px"></div></div></div>
+<h2 style="font-size:68px">Imagine having your entire Hifdh journey <span class="pf ul" style="font-size:1.12em">planned for you.</span></h2>
+<p class="sub" style="font-size:32px;margin-top:20px">An intelligent, personalized system designed to help you stay consistent, strengthen your memorization and become a Hafidh, <span class="ar" style="color:var(--ink)">إن شاء الله</span></p>
+<div class="vis"><div style="width:770px;align-self:center;margin-top:24px"><div style="background:#141110;border-radius:28px 28px 10px 10px;padding:15px 15px 22px;box-shadow:0 60px 100px -40px rgb(42 29 21/.6)"><img src="{A}/v4-road-today.jpg" style="display:block;width:100%;border-radius:8px"></div><div style="height:24px;margin:0 -5%;background:linear-gradient(#d9d3cc,#a9a29b 60%,#8d8680);border-radius:3px 3px 20px 20px"></div></div></div>
 """))
 
 # 5 · Desire and conversion (dark)
