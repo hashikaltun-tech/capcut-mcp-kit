@@ -59,53 +59,7 @@ def slide(n, inner, dark=False, swipe=True):
 
 
 S = []
-IA = '<span class="ar">إن شاء الله</span>'
-
-# 1 · Curiosity (same spacious layout as the first version)
-S.append(slide(1, """
-<div class="label">2027 Hifdh goals</div>
-<h1 style="font-size:88px">Want to memorize more Qur'an in 2027?</h1>
-<h2 style="font-size:88px;margin-top:18px"><span class="pf" style="font-size:1.1em">Don't start with a Juz goal.</span></h2>
-<div class="vis"><div class="big" style="font-size:300px;color:var(--yellow);text-shadow:0 0 60px rgb(247 221 114/.25)">2027</div></div>
-""", dark=True))
-
-# 2 · The advice, few words each
-pts = ["An amount you can keep, even on busy days", "Time for revision", "Missed a day? Adjust, don't quit", "Work out what it adds up to"]
-rows = "".join(f'<div style="display:flex;gap:30px;padding:34px 0;border-top:1px solid var(--sand);align-items:baseline"><div class="big" style="font-size:66px;color:var(--caramel);width:50px;flex:none">{i}</div><div style="font-size:46px;line-height:1.2;font-weight:600;letter-spacing:-.02em">{t}</div></div>' for i,t in enumerate(pts,1))
-S.append(slide(2, f"""
-<div class="label">Do this instead</div>
-<h2 style="font-size:84px">Build your routine <span class="pf ul" style="font-size:1.12em">first.</span></h2>
-<div class="vis"><div>{rows}</div></div>
-<p class="note" style="font-size:26px">Always follow your teacher's guidance first.</p>
-"""))
-
-# 3 · The 15 Juz payoff
-S.append(slide(3, f"""
-<div class="label">What it adds up to</div>
-<h2 style="font-size:76px;color:var(--ivory)">1 page a day.<br>6 days a week.</h2>
-<div class="vis"><div>
-  <div class="big" style="font-size:340px;color:var(--yellow);text-shadow:0 0 70px rgb(247 221 114/.3);line-height:.95">15 <span style="font-size:.4em">Juz</span></div>
-  <div style="font-size:46px;font-weight:600;margin-top:18px">in a year, {IA}</div>
-</div></div>
-<p class="note" style="font-size:24px">Approximately, keeping that pace alongside revision.</p>
-""", dark=True))
-
-# 4 · Dashboard
-S.append(slide(4, f"""
-<h2 style="font-size:84px">Now imagine it all <span class="pf ul" style="font-size:1.12em">planned for you.</span></h2>
-<div class="vis"><div style="background:#141110;border-radius:26px 26px 10px 10px;padding:14px 14px 20px;box-shadow:0 50px 90px -40px rgb(42 29 21/.55)"><img src="{A}/v2-dashboard.jpg" style="display:block;width:100%;border-radius:8px"></div><div style="height:24px;margin:0 -5%;background:linear-gradient(#d9d3cc,#a9a29b 60%,#8d8680);border-radius:3px 3px 20px 20px"></div></div>
-"""))
-
-# 5 · Hype and CTA
-S.append(slide(5, f"""
-<div class="label">Launching end of January, <span class="ar" style="letter-spacing:0;font-size:1.25em">إن شاء الله</span></div>
-<h2 style="font-size:96px">Make 2027 your year of <span class="pf" style="font-size:1.1em">consistent Hifdh.</span></h2>
-<div class="vis"><div>
-  <div style="display:inline-flex;align-items:center;height:110px;padding:0 64px;border-radius:999px;background:var(--yellow);color:var(--espresso);font-size:46px;font-weight:650">Comment&nbsp;<span style="font-weight:700;letter-spacing:.04em">HAFIDH</span></div>
-  <p class="sub" style="font-size:36px;margin-top:28px">to join the waitlist</p>
-</div></div>
-<p class="note" style="font-size:26px">Free waitlist. Paid membership at launch.</p>
-""", dark=True, swipe=False))
+exec(open(os.path.join(HERE, 'slides.py'), encoding='utf-8').read())
 
 html = (f'<!doctype html><html><head><meta charset="utf-8"><title>2027 Hifdh goals carousel</title><style>{CSS}</style></head><body>'
         + "".join(S) + "</body></html>")
