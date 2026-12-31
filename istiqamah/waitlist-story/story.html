@@ -1,0 +1,51 @@
+<!doctype html>
+<!-- Waitlist confirmation reminder Story (1080x1920). Brand values copied from istiqamahdigital.com.
+     Text stays between y=250 and y=1500; the bottom 420px is left empty for the link sticker. -->
+<html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:'Instrument Sans';src:url(../launch-carousel/fonts/instrument-sans.woff2) format('woff2');font-weight:400 700}
+@font-face{font-family:'Playfair Display';src:url(../launch-carousel/fonts/PlayfairDisplay-italic-600.woff2) format('woff2');font-weight:600;font-style:italic}
+@font-face{font-family:'Amiri';src:url(../launch-carousel/fonts/Amiri-bold-arabic.woff2) format('woff2');font-weight:700}
+@font-face{font-family:'Playfair Display';src:url(../launch-carousel/fonts/PlayfairDisplay-italic-700.woff2) format('woff2');font-weight:700;font-style:italic}
+:root{--espresso:#493225;--walnut:#79563D;--caramel:#B99A7C;--sand:#E9DFD3;--ivory:#FBF8F3;--ink:#2A1D15;--muted:#7C6D61;--yellow:#F7DD72;
+  --sans:'Instrument Sans',system-ui,sans-serif;--serif:'Playfair Display',Georgia,serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1080px;height:1920px;overflow:hidden}
+body{font-family:var(--sans);color:var(--ivory);-webkit-font-smoothing:antialiased;
+  background:radial-gradient(110% 60% at 85% 0%,#6b4a35 0%,var(--espresso) 40%,#2f1f16 100%)}
+.logo{position:absolute;left:90px;top:120px;height:86px}
+.wrap{position:absolute;left:90px;right:90px;top:300px;bottom:420px;display:flex;flex-direction:column}
+.pill{align-self:flex-start;display:inline-flex;align-items:center;gap:14px;padding:14px 26px;border-radius:999px;border:1px solid rgb(247 221 114/.45);font-size:28px;font-weight:600;color:var(--yellow)}
+.pill:before{content:"";width:11px;height:11px;border-radius:50%;background:var(--yellow);box-shadow:0 0 0 4px rgb(247 221 114/.25)}
+h1{margin-top:40px;font-weight:650;font-size:88px;line-height:1.02;letter-spacing:-.035em}
+h1 .pf{font-family:var(--serif);font-style:italic;font-weight:700;color:var(--yellow);font-size:1.12em;letter-spacing:-.01em;text-shadow:0 0 40px rgb(247 221 114/.22)}
+.lead{margin-top:30px;font-size:38px;line-height:1.3;color:#E9DFD3;letter-spacing:-.015em}
+.lead b{color:var(--ivory);font-weight:650}
+.card{margin-top:40px;background:var(--ivory);color:var(--ink);border-radius:32px;padding:44px 48px}
+.step{display:flex;gap:26px;align-items:flex-start;font-size:36px;line-height:1.3;font-weight:500;letter-spacing:-.015em}
+.step+.step{margin-top:22px}
+.note{font-size:32px;line-height:1.35;color:var(--muted);margin-bottom:30px;padding-bottom:26px;border-bottom:1px solid var(--sand)}
+.note b{color:var(--ink);font-weight:650}
+.ar{font-family:'Amiri',serif;font-size:1.15em;font-weight:700;line-height:1}
+.n{flex:none;width:52px;height:52px;border-radius:50%;background:var(--espresso);color:var(--ivory);font-size:28px;font-weight:650;display:flex;align-items:center;justify-content:center;margin-top:-2px}
+.step b{font-weight:650}
+mark{color:inherit;background:linear-gradient(var(--yellow),var(--yellow)) 0 90%/100% 42% no-repeat;padding:0 .05em}
+.alt{margin-top:30px;padding-top:26px;border-top:1px solid var(--sand);font-size:30px;line-height:1.35;color:var(--muted)}
+.alt b{color:var(--ink);font-weight:650}
+.cta{margin-top:auto;display:flex;align-items:center;gap:18px;font-size:40px;font-weight:650;color:var(--yellow);letter-spacing:-.02em}
+.cta svg{width:34px;height:44px}
+</style></head><body>
+<img class="logo" src="../launch-carousel/assets/logo-cream.svg">
+<div class="wrap">
+  <span class="pill">Launching end of January · <span class="ar">إن شاء الله</span></span>
+  <h1>Don't miss your chance to join our <span class="pf">Hifdh system.</span></h1>
+  <p class="lead">Ready to stay consistent with your Hifdh and have your own <b>personalized path to becoming a Hafidh?</b></p>
+  <div class="card">
+    <p class="note">Already on the waitlist? <b>Confirm your email</b> so we can tell you when membership opens.</p>
+    <div class="step"><span class="n">1</span><span>Check your <b>inbox</b>, <b>Spam</b> or <b>Promotions</b></span></div>
+    <div class="step"><span class="n">2</span><span>Tap <mark><b>confirm</b></mark> in our email</span></div>
+    <p class="alt">Can't find it? <b>Simply rejoin below.</b> No confirmation needed.</p>
+  </div>
+  <div class="cta">Join or rejoin below <svg viewBox="0 0 34 44"><path d="M17 3v34M5 26l12 13 12-13" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+</div>
+</body></html>
