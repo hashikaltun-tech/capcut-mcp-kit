@@ -50,7 +50,7 @@ S.append(slide(3, f"""
 # 4 · System reveal (ivory) — real dashboard: Your Road to Hafidh + Today's Hifdh
 S.append(slide(4, f"""
 <h2 style="font-size:68px">Imagine having your entire Hifdh journey <span class="pf ul" style="font-size:1.12em">planned for you.</span></h2>
-<p class="sub" style="font-size:32px;margin-top:20px">An intelligent, personalized system designed to help you stay consistent, strengthen your memorization and become a Hafidh, <span class="ar" style="color:var(--ink)">إن شاء الله</span></p>
+<p class="sub" style="font-size:36px;margin-top:22px">A personalized Hifdh system to help you stay consistent and become a Hafidh.<br><b>Built around your life.</b></p>
 <div class="vis"><div style="width:770px;align-self:center;margin-top:24px"><div style="background:#141110;border-radius:28px 28px 10px 10px;padding:15px 15px 22px;box-shadow:0 60px 100px -40px rgb(42 29 21/.6)"><img src="{A}/v4-road-today.jpg" style="display:block;width:100%;border-radius:8px"></div><div style="height:24px;margin:0 -5%;background:linear-gradient(#d9d3cc,#a9a29b 60%,#8d8680);border-radius:3px 3px 20px 20px"></div></div></div>
 """))
 
