@@ -51,7 +51,7 @@ S.append(slide(3, f"""
 S.append(slide(4, f"""
 <h2 style="font-size:70px">A personalized Hifdh system to help you stay consistent and <span class="pf ul" style="font-size:1.12em">become a Hafidh.</span></h2>
 <p class="sub" style="font-size:40px;margin-top:24px;color:var(--ink);font-weight:600">Built around your life.</p>
-<div class="vis"><div style="width:770px;align-self:center;margin-top:24px"><div style="background:#141110;border-radius:28px 28px 10px 10px;padding:15px 15px 22px;box-shadow:0 60px 100px -40px rgb(42 29 21/.6)"><img src="{A}/v4-road-today.jpg" style="display:block;width:100%;border-radius:8px"></div><div style="height:24px;margin:0 -5%;background:linear-gradient(#d9d3cc,#a9a29b 60%,#8d8680);border-radius:3px 3px 20px 20px"></div></div></div>
+<div class="vis" style="position:relative;display:block;margin-top:30px"><div style="position:absolute;left:-6px;top:20px;width:740px"><div style="background:#141110;border-radius:26px 26px 10px 10px;padding:14px 14px 20px;box-shadow:0 60px 100px -40px rgb(42 29 21/.6)"><img src="{A}/v4-road-today.jpg" style="display:block;width:100%;border-radius:8px"></div><div style="height:22px;margin:0 -5%;background:linear-gradient(#d9d3cc,#a9a29b 60%,#8d8680);border-radius:3px 3px 20px 20px"></div></div><div style="position:absolute;right:-20px;bottom:10px;width:430px;background:#141110;border-radius:34px;padding:16px;box-shadow:0 50px 90px -30px rgb(42 29 21/.7),0 0 0 1.5px #3a3330 inset"><img src="{A}/v5-focus-full.jpg" style="display:block;width:100%;border-radius:20px"></div></div>
 """))
 
 # 5 · Desire and conversion (dark)
