@@ -53,14 +53,14 @@ S.append(text_slide(5,
     '',
     panel("v2-goals.jpg", 936)))
 
-# 6 · Desire and CTA
+# 6 · Desire and CTA (ivory, mostly upright type, one italic accent)
 S.append(slide(6, """
 <div class="label">Launching end of January, <span class="ar" style="letter-spacing:0;font-size:1.25em">إن شاء الله</span></div>
-<h2 style="font-size:84px;color:var(--ivory)">Not just a Hifdh app.</h2>
-<h2 style="font-size:84px;margin-top:12px"><span class="pf" style="font-size:1.1em">Your whole personalized path to becoming a Hafidh.</span></h2>
+<h2 style="font-size:84px">Not just a Hifdh app.</h2>
+<h2 style="font-size:84px;margin-top:20px;color:var(--espresso)">Your whole personalized path to becoming a <span class="pf ul" style="font-size:1.12em">Hafidh.</span></h2>
 <div class="vis"><div>
   <div style="display:inline-flex;align-items:center;height:110px;padding:0 64px;border-radius:999px;background:var(--yellow);color:var(--espresso);font-size:46px;font-weight:650">Comment&nbsp;<span style="font-weight:700;letter-spacing:.04em">HAFIDH</span></div>
   <p class="sub" style="font-size:34px;margin-top:26px">to join the waitlist and be notified when membership opens.</p>
 </div></div>
 <p class="note" style="font-size:26px">Free waitlist · Paid membership at launch</p>
-""", dark=True, swipe=False))
+""", swipe=False))
